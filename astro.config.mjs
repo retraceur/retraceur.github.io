@@ -51,7 +51,7 @@ export default defineConfig({
 					translations: {
 						'fr': 'Premiers pas',
 					},
-					autogenerate: { directory: 'getting-started' },
+					items: [ { autogenerate: { directory: 'getting-started' } } ],
 				},
 				{
 					label: 'Managing your Website',
@@ -59,7 +59,7 @@ export default defineConfig({
 						'fr': 'Gérer votre site Web',
 					},
 					collapsed: true,
-					autogenerate: { directory: 'administration' },
+					items: [ { autogenerate: { directory: 'administration' } } ],
 				},
 				{
 					label: 'Build Theme',
@@ -67,7 +67,7 @@ export default defineConfig({
 						'fr': 'Créer un Thème',
 					},
 					collapsed: true,
-					autogenerate: { directory: 'theme' },
+					items: [ { autogenerate: { directory: 'theme' } } ],
 				},
 				{
 					label: 'Build Plugins & Blocks',
@@ -75,7 +75,7 @@ export default defineConfig({
 						'fr': 'Créer des extensions et des blocs',
 					},
 					collapsed: true,
-					autogenerate: { directory: 'plugins' },
+					items: [ { autogenerate: { directory: 'plugins' } } ],
 				},
 				{
 					label: 'API',
@@ -93,7 +93,7 @@ export default defineConfig({
 						'fr': 'Règles',
 					},
 					collapsed: true,
-					autogenerate: { directory: 'rules' },
+					items: [ { autogenerate: { directory: 'rules' } } ],
 				},
 			],
 		}),
