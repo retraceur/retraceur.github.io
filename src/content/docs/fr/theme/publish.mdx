@@ -1,0 +1,141 @@
+---
+title: Partager un thème
+description: Rendez votre thème détectable, installable et actualisable depuis n'importe quel site web Retraceur.
+sidebar:
+    order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import { Code } from '@astrojs/starlight/components';
+
+export const styleCode = `/**
+ * Theme Name: Mon thème
+ * Theme URI: https://site.url/mon-theme
+ * Description: Un thème de blocs pour mon site personnel.
+ * Version: 1.0.0
+ * Author: Votre Nom
+ * Author URI: https://site.url
+ * Requires Retraceur: 5.0.0
+ * GitHub Theme URI: https://github.com/propriétaire/mon-theme
+ */
+`;
+
+export const manifestCodeRegular = `{
+	"$schema": "https://raw.githubusercontent.com/retraceur/ressources/refs/heads/main/schemas/retraceur-manifest.json",
+	"name": "propriétaire/dépôt",
+	"type": "theme",
+	"requires": {
+		"retraceur": "5.0.0",
+		"php": "8.3",
+		"dependencies": []
+	},
+	"author": {
+		"name": "Vote Nom",
+		"url": "https://site.url"
+	}
+}
+`;
+
+export const manifestCodeChild = `{
+	"$schema": "https://raw.githubusercontent.com/retraceur/ressources/refs/heads/main/schemas/retraceur-manifest.json",
+	"name": "propriétaire/dépôt",
+	"type": "theme",
+	"requires": {
+		"retraceur": "5.0.0",
+		"php": "8.3",
+		"dependencies": [
+			{
+				"type": "theme",
+				"repo": "propriétaire/theme-parent",
+				"version": "1.0.0"
+			}
+		]
+	},
+	"author": {
+		"name": "Vote Nom",
+		"url": "https://site.url"
+	}
+}
+`;
+
+export const styleFileName = 'style.css';
+export const jsonFileName = 'retraceur/manifest.json';
+export const highlight = 'dependencies';
+
+Lorsque votre thème est hébergé sur GitHub, vous pouvez le rendre « découvrable » par l'**API de découverte de Retraceur**. Il ne s'agit pas d'une soumission à une place de marché centralisée : Retraceur se contente de lire quelques conventions appliquées directement à votre dépôt et découvre votre projet à la source, de la même manière que n'importe lequel de ses utilisateur·rice·s le découvrirait sur [GitHub.com](https://github.com/explore).
+
+- votre dépôt reste la seule source de référence ;
+- Retraceur ne copie ni ne redistribue jamais votre code, il se contente de le récupérer et de le diffuser dans l'administration des sites qu'il motorise ;
+- vous gardez le contrôle total sur les versions que vous publiez et les informations que vous divulguez.
+
+Concrètement, Retraceur s'appuie sur l'[API REST de recherche par sujets](https://docs.github.com/fr/rest/search/search#search-topics) de GitHub pour trouver des dépôts candidats (par exemple `https://api.github.com/search/topics?q=retraceur-theme`). Pour figurer dans cette liste, et pour être correctement interprété une fois trouvé, votre dépôt doit répondre à quatre critères.
+
+<Aside type="caution">
+	Retraceur ne prend en charge que les **thèmes de blocs**. Les thèmes classiques ne peuvent être ni installés, ni activés. Votre thème doit contenir un fichier `theme.json` et un modèle `templates/index.html`.
+</Aside>
+
+## 1. Ajoutez un « [topic](https://docs.github.com/fr/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics) » à votre dépôt
+
+Ajoutez le « topic » suivant à votre dépôt GitHub : `retraceur-theme`.
+
+<Aside type="tip">
+	Vous pouvez ajouter autant de « topics » séparés par des virgules à votre dépôt (un peu comme les étiquettes d'article dans Retraceur). L'essentiel est que l'un d'entre eux soit `retraceur-theme`.
+</Aside>
+
+## 2. Complétez le commentaire d'en-tête de votre fichier `style.css`
+
+Vous avez déjà ajouté un commentaire d'en-tête minimal au fichier `style.css` de votre thème pour qu'il apparaisse dans l'écran d'administration correspondant. Pour qu'il soit « découvrable » par l'**API de découverte de Retraceur**, quelques champs supplémentaires sont requis :
+
+| <div style="width:175px">En-tête</div> | Requise ? | Description |
+| --- | --- | --- |
+| `Theme Name` | Oui | Le nom d'affichage de votre thème. |
+| `Theme URI` | Recommandée | La page d'accueil de votre projet. |
+| `Description`| Oui | Une brève description en une seule phrase. |
+| `Version` | Oui | La version actuelle. Retraceur la compare à la dernière version publiée sur GitHub pour détecter les mises à jour disponibles. |
+| `Author` | Recommandée | Qui assure la maintenance du projet ? |
+| `Author URI` | Recommandée | Où trouver plus d'informations sur le responsable du projet. |
+| `Template` | Thèmes enfants uniquement | La terminaison d'URL du dépôt du thème parent. |
+| `Requires Retraceur` | Recommandée | La version la plus récente de Retraceur avec laquelle votre projet a été testé. |
+| `GitHub Theme URI` | Oui | L'URL complète de votre dépôt GitHub. Elle est utilisée par Retraceur pour localiser les versions et les métadonnées de votre projet. |
+
+<Aside type="note">
+	Si l'en-tête « Requires Retraceur » n'apparaît pas, Retraceur affichera tout de même votre thème, toutefois un avertissement informant l'administrateur·rice du site que vous ne l'avez pas explicitement déclaré compatible avec Retraceur sera inséré sous le descriptif de votre extension ou de votre bloc.
+</Aside>
+
+<Code code={styleCode} lang="css" title={styleFileName} />
+
+## 3. Ajoutez un répertoire « retraceur » à votre dépôt GitHub
+
+Ce répertoire **doit contenir** un fichier `manifest.json` décrivant les métadonnées spécifiques à Retraceur. Comme votre thème n'est pas encore installé à ce stade, ce fichier permet à l'**API de découverte de Retraceur** d'afficher aux utilisateur·rice·s des informations importantes concernant votre ressource.
+
+<Code code={manifestCodeRegular} lang="json" title={jsonFileName} />
+
+<Aside type="tip">
+	Vous pouvez également ajouter dans ce répertoire une image `PNG` nommée `og-image.png`. Si ce fichier est présent, l'**API de découverte de Retraceur** l'utilisera pour illustrer votre dépôt dans l'écran d'administration de découverte des thèmes du site de l'utilisateur·rice.
+</Aside>
+
+### Déclarer un thème parent
+
+Si votre thème est un thème enfant, conservez l'en-tête `Template` dans votre `style.css` et déclarez le thème parent comme dépendance dans la propriété `requires.dependencies` de votre manifeste. Retraceur s'appuie sur cette déclaration pour récupérer la bonne version du thème parent, au bon endroit, sans solliciter le répertoire de thèmes de WordPress®.org.
+
+<Code code={manifestCodeChild} lang="json" title={jsonFileName} mark={highlight} />
+
+Chaque dépendance est un objet composé de trois propriétés, toutes obligatoires :
+
+| Propriété | Description                                                                    |
+| --------- | ------------------------------------------------------------------------------ |
+| `type`    | La nature de la ressource : `plugin`, `block` ou `theme`.                      |
+| `repo`    | Le dépôt GitHub qui héberge la ressource, au format `propriétaire/dépôt`.      |
+| `version` | La version de la ressource attendue par votre thème.                           |
+
+Le dépôt du thème parent doit lui-même respecter les étapes de cette page.
+
+## 4. Publiez vos versions
+
+Retraceur récupère les archives distribuables à partir de la section [GitHub Releases](https://docs.github.com/fr/repositories/releasing-projects-on-github) de votre dépôt. Chaque version doit contenir un fichier ZIP dont le nom correspond au slug de votre thème, par exemple `mon-theme.zip` pour un thème dont le slug est `mon-theme`.
+
+Retraceur s'appuie également sur vos versions pour détecter les mises à jour : la dernière version publiée est comparée à l'en-tête `Version` du thème installé. Les brouillons et les pré-versions sont ignorés.
+
+## Et ensuite ?
+
+Une fois ces quatre étapes effectuées, votre thème apparaîtra dans l'écran de découverte de n'importe quel site Retraceur, depuis le menu d'administration **Apparence**. De là, les administrateur·rice·s de site pourront l'installer, puis le mettre à jour depuis l'écran d'administration des mises à jour, sans jamais quitter leur propre tableau de bord.
