@@ -43,6 +43,7 @@ Ajoutez l'un des « topics » suivante à votre dépôt GitHub, en fonction de
 <Aside type="tip">
 	Vous pouvez ajouter autant de « topics » séparés par des virgules à votre dépôt (un peu comme les étiquettes d'article dans Retraceur. L'essentiel est que l'un d'entre eux soit `retraceur-plugin` ou `retraceur-block` en fonction du type de votre projet.
 </Aside>
+
 ## 2. Complétez le commantaire d'en-tête de votre fichier PHP principal
  
 Vous avez déjà ajouté un commentaire d'en-tête minimal pour que votre extension ou votre bloc apparaissent dans l'écran d'administration correspondant. Pour qu'ils soient « découvrables » par l'**API de découverte de Retraceur**, quelques champs supplémentaires sont requis :
@@ -59,8 +60,10 @@ Vous avez déjà ajouté un commentaire d'en-tête minimal pour que votre extens
 | `Requires Retraceur` | Recommandée | La version minimale de Retraceur prise en charge par votre projet. |
 | `Up to Retraceur` | Recommandée | La version la plus récente de Retraceur avec laquelle votre projet a été testé. |
 | `GitHub Plugin URI` | Oui | L'URL complète de votre dépôt GitHub. Elle est utilisée par Retraceur pour localiser les versions et les métadonnées de votre projet. |
- 
-Si l'en-tête « Requires Retraceur » n'apparaît pas, Retraceur affichera tout de même votre extension ou votre bloc, toutefois un avertissement informant l'administrateur·rice du site que vous ne les avez pas explicitement déclarés compatibles avec Retraceur sera inséré sous le descriptif de votre extension ou de votre bloc.
+
+<Aside type="note">
+	Si l'en-tête « Requires Retraceur » n'apparaît pas, Retraceur affichera tout de même votre extension ou votre bloc, toutefois un avertissement informant l'administrateur·rice du site que vous ne les avez pas explicitement déclarés compatibles avec Retraceur sera inséré sous le descriptif de votre extension ou de votre bloc.
+</Aside>
  
 ## 3. Ajoutez un répertoire « retraceur » à votre dépôt GitHub
 

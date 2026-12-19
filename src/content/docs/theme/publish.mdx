@@ -1,0 +1,141 @@
+---
+title: Share your Theme
+description: Make your Theme discoverable, installable and upgradable from any Retraceur website.
+sidebar:
+    order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import { Code } from '@astrojs/starlight/components';
+
+export const styleCode = `/**
+ * Theme Name: My Theme
+ * Theme URI: https://site.url/my-theme
+ * Description: A block theme for my personal website.
+ * Version: 1.0.0
+ * Author: Your name
+ * Author URI: https://site.url
+ * Requires Retraceur: 5.0.0
+ * GitHub Theme URI: https://github.com/owner/my-theme
+ */
+`;
+
+export const manifestCodeRegular = `{
+	"$schema": "https://raw.githubusercontent.com/retraceur/ressources/refs/heads/main/schemas/retraceur-manifest.json",
+	"name": "owner/repo",
+	"type": "theme",
+	"requires": {
+		"retraceur": "5.0.0",
+		"php": "8.3",
+		"dependencies": []
+	},
+	"author": {
+		"name": "Your name",
+		"url": "https://site.url"
+	}
+}
+`;
+
+export const manifestCodeChild = `{
+	"$schema": "https://raw.githubusercontent.com/retraceur/ressources/refs/heads/main/schemas/retraceur-manifest.json",
+	"name": "owner/child-theme",
+	"type": "theme",
+	"requires": {
+		"retraceur": "5.0.0",
+		"php": "8.3",
+		"dependencies": [
+			{
+				"type": "theme",
+				"repo": "owner/parent-theme",
+				"version": "1.0.0"
+			}
+		]
+	},
+	"author": {
+		"name": "Your name",
+		"url": "https://site.url"
+	}
+}
+`;
+
+export const styleFileName = 'style.css';
+export const jsonFileName = 'retraceur/manifest.json';
+export const highlight = 'dependencies';
+
+When your Theme is hosted on GitHub, you can make it discoverable by the **Retraceur Discovery API**. This is not a submission to a central marketplace: Retraceur simply reads a few conventions applied directly to your repository, and discovers your project at the source — the same way any of its users would find it on [GitHub.com](https://github.com/explore).
+
+- your repository stays the single source of truth ;
+- Retraceur never copies or redistributes your code, it only fetches & broadcasts it inside the Discovery Administration screen of the Websites it powers;
+- you keep full control over the versions you publish and the information you disclose.
+
+Concretely, Retraceur relies on GitHub's [Topics search REST API](https://docs.github.com/en/rest/search/search#search-topics) to find candidate repositories (for example `https://api.github.com/search/topics?q=retraceur-theme`). To be part of that list, and then to be properly understood once found, your repository needs to meet four requirements.
+
+<Aside type="caution">
+	Retraceur only supports **block themes**. Classic themes can neither be installed nor activated. Your Theme must include a `theme.json` file and a `templates/index.html` template.
+</Aside>
+
+## 1. Add a specific [Topic](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics) to your repository
+
+Add the following topic to your GitHub repository: `retraceur-theme`.
+
+<Aside type="tip">
+	You can add as many “topics” as you like to your repository, separated by commas (similar to post tags in Retraceur). The important thing is that one of them needs to be `retraceur-theme`.
+</Aside>
+
+## 2. Complete your `style.css` header
+
+You already added a minimal header to the `style.css` file of your Theme to get it listed locally. To make it discoverable by the **Retraceur Discovery API**, a few more fields are expected:
+
+| <div style="width:175px">Header tag</div> | Required | Description |
+| --- | --- | --- |
+| `Theme Name` | Yes | The display name of your Theme. |
+| `Theme URI` | Recommended | The homepage of your project. |
+| `Description`| Yes | A short, one-sentence description. |
+| `Version` | Yes | The current version of the release. Retraceur compares it to your latest GitHub release to detect available updates. |
+| `Author` | Recommended | Who maintains the project? |
+| `Author URI` | Recommended | Where to know more about the project maintainer? |
+| `Template` | Child Themes only | The slug of the parent Theme. |
+| `Requires Retraceur` | Recommended | The minimum Retraceur version your project supports. |
+| `GitHub Theme URI` | Yes | The full URL of your GitHub repository. Used by Retraceur to locate releases and metadata. |
+
+<Aside type="note">
+	If `Requires Retraceur` is missing, Retraceur will still list your Theme, but it will display a warning letting the site administrator know you haven't explicitly declared it as Retraceur ready.
+</Aside>
+
+<Code code={styleCode} lang="css" title={styleFileName} />
+
+## 3. Add a `retraceur` directory to your GitHub repository
+
+This directory **needs to contain** a `manifest.json` file describing metadata specific to Retraceur. As your Theme is not yet installed at this stage, this file helps the Discovery API to show users important information about your resource.
+
+<Code code={manifestCodeRegular} lang="json" title={jsonFileName} />
+
+<Aside type="tip">
+	You can also include into this directory a `PNG` image named `og-image.png`. If this file is available, the **Retraceur Discovery API** will use it to illustrate your repository inside the User's Discovery Administration screen.
+</Aside>
+
+### Declare a parent Theme
+
+If your Theme is a child Theme, keep the `Template` header in your `style.css` and declare the parent Theme as a dependency into the `requires.dependencies` property of your manifest. Retraceur uses this declaration to fetch the right version of the parent Theme, from the right place, without relying on the WordPress®.org Themes directory.
+
+<Code code={manifestCodeChild} lang="json" title={jsonFileName} mark={highlight} />
+
+Each dependency is an object made of three properties, all of them required:
+
+| Property  | Description                                                              |
+| --------- | ------------------------------------------------------------------------ |
+| `type`    | The nature of the resource: `plugin`, `block` or `theme`.                |
+| `repo`    | The GitHub repository hosting the resource, formatted as `owner/repo`.   |
+| `version` | The version of the resource your Theme expects.                          |
+
+The parent Theme repository must itself follow the steps of this page.
+
+## 4. Publish your releases
+
+Retraceur fetches distributable archives from your repository's [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github). Each release must contain a ZIP asset named after your Theme's slug, for example `my-theme.zip` for a Theme whose slug is `my-theme`.
+
+Retraceur also relies on your releases to detect updates: the latest published release is compared to the `Version` header of the installed Theme. Draft releases and pre-releases are ignored.
+
+## What happens next?
+
+Once these four steps are in place, your Theme will appear in the discovery screen of any Retraceur site — from the **Appearance** administration menu. From there, site owners can install it, and later keep it up to date from the Updates administration screen, without ever leaving their own dashboard.
