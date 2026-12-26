@@ -58,7 +58,7 @@ Vous avez déjà ajouté un commentaire d'en-tête minimal pour que votre extens
 | `Author` | Recommandée | Qui assure la maintenance du projet ? |
 | `Author URI` | Recommandée | Où trouver plus d'informations sur le responsable du projet. |
 | `Requires Retraceur` | Recommandée | La version minimale de Retraceur prise en charge par votre projet. |
-| `Up to Retraceur` | Recommandée | La version la plus récente de Retraceur avec laquelle votre projet a été testé. |
+| `Tested up to Retraceur` | Recommandée | La version la plus récente de Retraceur avec laquelle votre projet a été testé. |
 | `GitHub Plugin URI` | Oui | L'URL complète de votre dépôt GitHub. Elle est utilisée par Retraceur pour localiser les versions et les métadonnées de votre projet. |
 
 <Aside type="note">
@@ -78,6 +78,10 @@ Ce répertoire **doit contenir** un fichier `manifest.json` décrivant les méta
 ## 4. Publiez vos versions
  
 Retraceur récupère les archives distribuables à partir de la section [GitHub Releases](https://docs.github.com/fr/repositories/releasing-projects-on-github) de votre dépôt. Chaque version doit contenir un fichier ZIP dont le nom correspond au slug de votre projet, par exemple `mon-extension.zip` pour un projet dont le slug est `mon-extension`.
+
+Dans la note de version qui présente ses spécificités et affiche votre fichier ZIP dans la section des «&nbsp;Assets&nbsp;», pensez à régulièrement mettre à jour la version la plus élevée de Retraceur avec laquelle votre extension ou votre bloc ont été testés en intégrant une mention `Tested up to Retraceur: X.Y.Z` dans son contenu. Voici un exemple:
+
+![Plugin release note](../../../../assets/images/publish-plugin-release-note.png)
  
 ## Et ensuite ?
  

@@ -58,7 +58,7 @@ You already added a minimal header to get your Plugin or Block listed locally. T
 | `Author` | Recommended | Who maintains the project? |
 | `Author URI` | Recommended | Where to know more about the project maintainer? |
 | `Requires Retraceur` | Recommended | The minimum Retraceur version your project supports. |
-| `Up to Retraceur` | Recommended | The highest Retraceur version your project has been tested against. |
+| `Tested up to Retraceur` | Recommended | The highest Retraceur version your project has been tested against. |
 | `GitHub Plugin URI` | Yes | The full URL of your GitHub repository. Used by Retraceur to locate releases and metadata. |
 
 <Aside type="note">
@@ -78,6 +78,10 @@ This directory **needs to contain** a `manifest.json` file describing metadata s
 ## 4. Publish your releases
  
 Retraceur fetches distributable archives from your repository's [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github). Each release must contain a ZIP asset named after your project's slug, for example `my-plugin.zip` for a project whose slug is `my-plugin`.
+
+In the release notes—which describe the theme’s features and display your ZIP file in the “Assets” section—be sure to regularly update the highest version of Retraceur your plugin or block has been tested against by including the note `Tested up to Retraceur: X.Y.Z` in the release notes. Here’s an example:
+
+![Plugin release note](../../../assets/images/publish-plugin-release-note.png)
  
 ## What happens next?
  
