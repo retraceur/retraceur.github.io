@@ -16,6 +16,7 @@ export const styleCode = `/**
  * Author: Your name
  * Author URI: https://site.url
  * Requires Retraceur: 5.0.0
+ * Tested up to Retraceur: 5.0.0
  * GitHub Theme URI: https://github.com/owner/my-theme
  */
 `;
@@ -96,6 +97,7 @@ You already added a minimal header to the `style.css` file of your Theme to get 
 | `Author URI` | Recommended | Where to know more about the project maintainer? |
 | `Template` | Child Themes only | The slug of the parent Theme. |
 | `Requires Retraceur` | Recommended | The minimum Retraceur version your project supports. |
+| `Tested up to Retraceur` | Recommended | The highest Retraceur version your project has been tested against. |
 | `GitHub Theme URI` | Yes | The full URL of your GitHub repository. Used by Retraceur to locate releases and metadata. |
 
 <Aside type="note">
@@ -133,6 +135,10 @@ The parent Theme repository must itself follow the steps of this page.
 ## 4. Publish your releases
 
 Retraceur fetches distributable archives from your repository's [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github). Each release must contain a ZIP asset named after your Theme's slug, for example `my-theme.zip` for a Theme whose slug is `my-theme`.
+
+In the release notes—which describe the theme’s features and display your ZIP file in the “Assets” section—be sure to regularly update the highest version of Retraceur with which your theme has been tested by including the note `Tested up to Retraceur: X.Y.Z` in the release notes. Here’s an example:
+
+![Theme release note](../../../assets/images/publish-theme-release-note.png)
 
 Retraceur also relies on your releases to detect updates: the latest published release is compared to the `Version` header of the installed Theme. Draft releases and pre-releases are ignored.
 

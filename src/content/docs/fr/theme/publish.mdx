@@ -16,6 +16,7 @@ export const styleCode = `/**
  * Author: Votre Nom
  * Author URI: https://site.url
  * Requires Retraceur: 5.0.0
+ * Tested up to Retraceur: 5.0.0
  * GitHub Theme URI: https://github.com/propriétaire/mon-theme
  */
 `;
@@ -96,6 +97,7 @@ Vous avez déjà ajouté un commentaire d'en-tête minimal au fichier `style.css
 | `Author URI` | Recommandée | Où trouver plus d'informations sur le responsable du projet. |
 | `Template` | Thèmes enfants uniquement | La terminaison d'URL du dépôt du thème parent. |
 | `Requires Retraceur` | Recommandée | La version la plus récente de Retraceur avec laquelle votre projet a été testé. |
+| `Tested up to Retraceur` | Recommandée | La version la plus récente de Retraceur avec laquelle votre projet a été testé. |
 | `GitHub Theme URI` | Oui | L'URL complète de votre dépôt GitHub. Elle est utilisée par Retraceur pour localiser les versions et les métadonnées de votre projet. |
 
 <Aside type="note">
@@ -133,6 +135,10 @@ Le dépôt du thème parent doit lui-même respecter les étapes de cette page.
 ## 4. Publiez vos versions
 
 Retraceur récupère les archives distribuables à partir de la section [GitHub Releases](https://docs.github.com/fr/repositories/releasing-projects-on-github) de votre dépôt. Chaque version doit contenir un fichier ZIP dont le nom correspond au slug de votre thème, par exemple `mon-theme.zip` pour un thème dont le slug est `mon-theme`.
+
+Dans la note de version qui présente ses spécificités et affiche votre fichier ZIP dans la section des «&nbsp;Assets&nbsp;», pensez à régulièrement mettre à jour la version la plus élevée de Retraceur avec laquelle votre thème a été testé en intégrant une mention `Tested up to Retraceur: X.Y.Z` dans son contenu. Voici un exemple:
+
+![Theme release note](../../../../assets/images/publish-theme-release-note.png)
 
 Retraceur s'appuie également sur vos versions pour détecter les mises à jour : la dernière version publiée est comparée à l'en-tête `Version` du thème installé. Les brouillons et les pré-versions sont ignorés.
 
