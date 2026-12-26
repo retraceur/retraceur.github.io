@@ -35,7 +35,7 @@ All Retraceur newer versions will be listed into this screen: major ones, minor 
 
 ## Plugin & Block Updates
 
-Updating Plugins & Blocks happens from the same Updates screen, you'll find below the Retraceur Core updates section the one dedicated to Plugins & Blocks.
+Since Retraceur 4.0.0, updating Plugins & Blocks happens from the same Updates screen, you'll find below the Retraceur Core updates section the one dedicated to Plugins & Blocks.
 
 ![Plugin / Block updates](../../../assets/images/update-plugin-block-us-001.png)
 
@@ -46,3 +46,11 @@ Use the checkboxes to select the Blocks and/or Plugins you wish to update, then 
 Retraceur will launch the ZIP archive download(s) before installing it. If everything went great, a green box will be displayed to confirm it.
 
 ![Plugins/Blocks selected for update](../../../assets/images/update-plugin-block-us-003.png)
+
+## Theme Updates
+
+Since Retraceur 5.0.0, you can also update Themes from this centralized updating area. Below the "Plugin & Block Updates" section, you'll find the Themes one.
+
+![Theme updates](../../../assets/images/admin-theme-updates-us.png)
+
+Managing these updates followes the same process than the Plugin and block one. 

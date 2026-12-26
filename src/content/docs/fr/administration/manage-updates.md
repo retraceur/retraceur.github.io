@@ -35,7 +35,7 @@ Toutes les nouvelles versions de Retraceur seront répertoriées dans cet écran
 
 ## Mise à niveau des extensions et des blocs
 
-La mise à jour des extensions et des blocs s'effectue depuis le même écran des «&nbsp;Mises à niveau&nbsp;»&nbsp;;&nbsp;vous trouverez, sous la section «&nbsp;Mises à niveau de Retraceur&nbsp;», celle dédiée aux plugins et aux blocs.
+Depuis la version 4.0.0 de Retraceur, la mise à jour des extensions et des blocs s'effectue depuis le même écran des «&nbsp;Mises à niveau&nbsp;»&nbsp;;&nbsp;vous trouverez, sous la section «&nbsp;Mises à niveau de Retraceur&nbsp;», celle dédiée aux plugins et aux blocs.
 
 ![Mise à jour des extensions/blocs](../../../../assets/images/update-plugin-block-fr-001.png)
 
@@ -46,3 +46,11 @@ Cochez les cases correspondant aux blocs et/ou aux extensions que vous souhaitez
 Retraceur lancera le téléchargement de la ou des archives ZIP avant de procéder à leur installation. Si tout s'est bien passé, un encadré vert s'affichera pour le confirmer.
 
 ![Plugins/Blocks selected for update](../../../../assets/images/update-plugin-block-fr-003.png)
+
+## Mise à niveau des thèmes
+
+Depuis la version 5.0.0 de Retraceur, vous pouvez également mettre à niveau vos thèmes depuis cette page d'administration qui centralise les mises à jour à apporter à votre site. Sous la section des «&nbsp;Extensions et blocs&nbsp;», vous trouverez celle réservée aux thèmes.
+
+![Mise à jour des thèmes](../../../../assets/images/admin-theme-updates-fr.png)
+
+Le processus de mise à jour des thèmes est identique à celui des extensions et blocs.
