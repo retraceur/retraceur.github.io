@@ -1,0 +1,76 @@
+---
+title: Manage Themes
+description: This guide explains how to manually install & update, activate, and delete Retraceur Themes.
+sidebar:
+    order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+You can access the Theme management interface from the "Appearance" > "Installed Themes" administration menu. This management includes manually installing or updating, activating, and deleting Themes.
+
+<Aside type="note">Retraceur only supports block themes. So-called "classic" themes are refused on upload and cannot be activated.</Aside>
+
+## Manual Theme Installation/Update
+
+To manually upload a Theme's ZIP archive, start by clicking the "Upload Theme" button located immediately to the right of the administration page title.
+
+![Theme management](../../../assets/images/manage-themes-us-001.png)
+
+Then browse the folders on your computer to select the Theme's ZIP file, and click the "Install Now" button.
+
+![Upload a Theme](../../../assets/images/manage-themes-us-002.png)
+
+### Manual Installation
+
+If the Theme's directory does not yet exist on your site, Retraceur creates it inside `/wp-content/themes` and extracts the contents of the ZIP archive into it. It then tells you whether the operation succeeded or failed.
+
+![Theme installation](../../../assets/images/manage-themes-us-003.png)
+
+If you are installing a child Theme whose parent Theme is missing, Retraceur will also try to install the parent. If it fails, you will need to install the parent Theme yourself.
+
+![Parent Theme installation](../../../assets/images/manage-themes-us-004.png)
+
+When the parent of a Theme is missing, the `Activate Theme` button won't be displayed and the Theme will be listed into the "Broken Themes" of the Intalled Themes page. It will remain there untill you delete it or you upload the missing Theme.
+
+![Broken Themes](../../../assets/images/manage-themes-us-005.png)
+
+### Manual Update
+
+If the Theme's directory already exists, a confirmation screen compares the installed Theme with the uploaded one.
+
+![Theme update](../../../assets/images/manage-themes-us-006.png)
+
+Check the information displayed, especially the "Version" and "Tested up to Retraceur" rowes. Click "Replace installed with uploaded" to continue, or "Cancel and go back" to abort.
+
+<Aside type="caution">Replacing a Theme overwrites its files. Back up your files and database first, especially if you edited the Theme's files directly.</Aside>
+
+Themes hosted on GitHub and supporting repository discovery can also be updated from the [Updates screen](/administration/manage-updates/).
+
+## Theme Activation
+
+Only one Theme can be active at a time. You can activate it using the "Activate" link displayed after its installation, or from the Themes screen: hover over (or tap) the Theme and click "Activate".
+
+![Activate a Theme](../../../assets/images/manage-themes-activate-us-001.png)
+
+If you've clicked on "Theme details" a modal will show more details about the Theme and at the bottom of it you'll be able to activate it using the corresponding button.
+
+![Activate a Theme](../../../assets/images/manage-themes-activate-us-002.png)
+
+The page reloads and displays the "New theme activated." message with a link to view the front-end of your Website. The active Theme is listed first, and its "Customize" button lets you [adjust your site's look and feel](/administration/edit-theme/).
+
+![Activated Theme](../../../assets/images/manage-themes-activate-us-003.png)
+
+If you see a "Cannot Activate" button, the Theme is not compatible with your version of Retraceur or PHP, or it is not a block theme.
+
+## Theme Deletion
+
+<Aside type="note">You cannot delete the active Theme, the parent of the active Theme, or the "Point" Theme bundled with Retraceur.</Aside>
+
+Click the Theme you want to delete to open the "Theme Details" dialog, then click the "Delete" link.
+
+![Delete a Theme](../../../assets/images/manage-themes-delete-us-001.png)
+
+A dialog box asks you to confirm your action. Once confirmed, the Theme is removed from your site.
+
+![Theme deleted](../../../assets/images/manage-themes-delete-us-002.png)
