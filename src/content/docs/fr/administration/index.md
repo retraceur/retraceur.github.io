@@ -35,7 +35,7 @@ Cette zone d'administration vous permet de gérer l'essentiel de vos publication
 
 ## Gestion de l'apparence
 
-C'est ici que vous managez vos thèmes (installation & activation), c'est aussi l'endroit où vous pouvez [ajuster l'atmosphère du thème](./edit-theme) que vous avez activé sur votre site.
+C'est ici que vous [managez vos thèmes](./manage-themes) (installation & activation), c'est aussi l'endroit où vous pouvez [ajuster l'atmosphère du thème](./edit-theme) que vous avez activé sur votre site.
 
 ## Gestion des extensions
 

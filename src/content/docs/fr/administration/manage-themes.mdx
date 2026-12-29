@@ -1,0 +1,76 @@
+---
+title: Gestion des thèmes
+description: Ce guide explique comment manuellement installer et mettre à jour, activer et supprimer des thèmes Retraceur.
+sidebar:
+    order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Vous accédez à l'interface de gestion des thèmes à partir du menu «&nbsp;Apparence&nbsp;» > «&nbsp;Thèmes installés&nbsp;» de l'administration. Cette gestion comprend l'ajout ou la mise à jour manuels, l'activation et la suppression.
+
+<Aside type="note">Retraceur prend uniquement en charge les thèmes de blocs. Les thèmes dits «&nbsp;classiques&nbsp;» sont refusés lors du chargement et ne peuvent pas être activés.</Aside>
+
+## Installation ou mise à jour manuelles d'un thème
+
+Pour charger manuellement l'archive ZIP d'un thème, commencez par cliquer sur le bouton «&nbsp;Charger un thème&nbsp;» situé immédiatement à droite du titre de la page d'administration.
+
+![Gestion des thèmes](../../../../assets/images/manage-themes-fr-001.png)
+
+Parcourez ensuite les dossiers de votre ordinateur pour sélectionner l'archive ZIP du thème, puis cliquez sur le bouton «&nbsp;Installer maintenant&nbsp;».
+
+![Charger un thème](../../../../assets/images/manage-themes-fr-002.png)
+
+### Installation manuelle
+
+Lorsque le répertoire du thème n'existe pas encore sur votre site, Retraceur le crée dans `/wp-content/themes` et y extrait le contenu de l'archive ZIP. Il vous informe ensuite du succès ou de l'échec de l'opération.
+
+![Installer un thème](../../../../assets/images/manage-themes-fr-003.png)
+
+S'il s'agit d'un thème enfant dont le thème parent est absent, Retraceur essaiera également de l'installer. En cas d'échec, vous devrez installer le thème parent vous-même.
+
+![Installation du thème parent](../../../../assets/images/manage-themes-fr-004.png)
+
+Si le parent d'un thème est manquant, le bouton `Activer le thème` ne sera pas affiché et le thème sera listé dans les «&nbsp;Thèmes endommagés&nbsp;» de la page des thèmes installés. Il restera dans cette section tant que vous ne l'aurez pas supprimer ou n'aurez fourni le thème parent dont il dépend.
+
+![Thèmes cassés](../../../../assets/images/manage-themes-fr-005.png)
+
+### Mise à jour manuelle
+
+Lorsque le répertoire du thème existe déjà, un écran de confirmation compare le thème installé à celui que vous avez chargé.
+
+![Mettre à jour un thème](../../../../assets/images/manage-themes-fr-006.png)
+
+Vérifiez les informations affichées, en particulier la ligne «&nbsp;Version&nbsp;». Cliquez sur «&nbsp;Remplacer le thème installé par celui que vous avez chargé&nbsp;» pour poursuivre, ou sur «&nbsp;Annuler et revenir en arrière&nbsp;» pour abandonner.
+
+<Aside type="caution">Le remplacement écrase les fichiers du thème. Sauvegardez vos fichiers et votre base de données au préalable, surtout si vous avez modifié directement les fichiers du thème.</Aside>
+
+Les thèmes hébergés sur GitHub et compatibles avec la découverte de dépôts peuvent aussi être mis à jour depuis l'écran des [mises à jour](/fr/administration/manage-updates/).
+
+## Activation d'un thème
+
+Un seul thème peut être actif à la fois. Vous pouvez l'activer à l'aide du lien «&nbsp;Activer&nbsp;» affiché après son installation, ou depuis l'écran Thèmes : survolez (ou touchez) le thème voulu puis cliquez sur «&nbsp;Activer&nbsp;».
+
+![Activer un thème](../../../../assets/images/manage-themes-activate-fr-001.png)
+
+Si vous avez cliqué sur «&nbsp;Détails du thème&nbsp;», une fenêtre modale affichera plus de détails au sujet du thème et, au bas de cette fenêtre, vous pourrez l'activer en utilisant le bouton correspondant.
+
+![Activate a Theme](../../../../assets/images/manage-themes-activate-fr-002.png)
+
+La page se recharge et affiche le message «&nbsp;Nouveau thème activé.&nbsp;» avec un lien pour afficher la partie frontale de votre site Web. Le thème actif apparaît en première position, et le bouton «&nbsp;Personnaliser&nbsp;» vous permet d'[ajuster l'apparence de votre site](/fr/administration/edit-theme/).
+
+![Thème activé](../../../../assets/images/manage-themes-activate-fr-003.png)
+
+Si le bouton «&nbsp;Impossible à activer&nbsp;» s'affiche, le thème n'est pas compatible avec votre version de Retraceur ou de PHP, ou n'est pas un thème de blocs.
+
+## Suppression d'un thème
+
+<Aside type="note">Vous ne pouvez supprimer ni le thème actif, ni le thème parent du thème actif, ni le thème «&nbsp;Point&nbsp;» fourni avec Retraceur.</Aside>
+
+Cliquez sur le thème à supprimer pour ouvrir la fenêtre «&nbsp;Détails du thème&nbsp;», puis sur le lien «&nbsp;Supprimer&nbsp;».
+
+![Supprimer un thème](../../../../assets/images/manage-themes-delete-fr-001.png)
+
+Une boîte de dialogue vous demande de confirmer votre action. Après confirmation, le thème est retiré de votre site.
+
+![Thème supprimé](../../../../assets/images/manage-themes-delete-fr-002.png)
