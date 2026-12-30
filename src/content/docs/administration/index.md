@@ -35,7 +35,7 @@ TBD
 
 ## Appearance management
 
-This is the place where you [manage themes](./manage-themes) (installation & activation) as well as where you [adjust the look and feel of the theme](./edit-theme) you activated on your site.
+This is the place where you [manage themes](./manage-themes) (installation & activation) as well as where you [adjust the look and feel of the theme](./edit-theme) you activated on your site. You can also [discover themes](./discover-themes) shared by all Retraceur users.
 
 ## Plugins management
 
