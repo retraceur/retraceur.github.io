@@ -1,0 +1,67 @@
+---
+title: Discover Themes
+description: Learn how to use the Themes discovery interface.
+sidebar:
+    order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+In the "Appearance" administration menu, the "Discover Themes" submenu lets you browse, directly from Retraceur, the themes shared via [GitHub](https://github.com/topics/retraceur-theme) by developers who, like you, have decided to use Retraceur.
+
+## An Exploration That Must Be Conducted with Caution
+
+<Aside type="caution" title="Caution">The information about these themes displayed in your Administration is not subject to moderation or regular security checks of the code. Retraceur simply facilitates access to resources that you would find directly on [GitHub](https://github.com/topics/retraceur-theme). So please take the time to carefully review all the information provided in the theme's details (required Retraceur version, number of open issues, stars, etc.).</Aside>
+
+Here is the dynamic interface you will see when visiting the theme discovery page.
+
+![Themes grid](../../../assets/images/discover-theme-us-001.png)
+
+Each theme listed shows its name, description, and author. The author's name includes a link to learn more about them.
+
+When you hover over the top-right corner of a theme's image, a button (three small vertical dots) appears, allowing you to install its latest release or view its details.
+
+![Theme actions](../../../assets/images/discover-theme-us-002.png)
+
+<Aside type="caution" title="Recommendation">It is strongly recommended that you always review a theme's details before installing it.</Aside>
+
+### Theme Details
+
+![Theme details](../../../assets/images/discover-theme-us-003.png)
+
+The "Details" tab displays the theme's description again, as well as important information:
+
+- the required Retraceur version,
+- the required PHP version,
+- the Retraceur version the theme was tested up to,
+- the date of its latest update,
+- the number of stars it has received,
+- the number of open (unresolved) issues.
+
+The "Discover more" link opens the theme's GitHub page.
+
+### Releases & Changelog
+
+These two tabs tell you about the maturity of the theme and how regularly it is maintained.
+
+<Aside type="tip">Clicking a theme's image or title also opens its details.</Aside>
+
+## Installing a Theme
+
+Start the installation with the "Install latest" action of the three-dot menu, or with the "Install X.Y.Z" button (where X.Y.Z is the version number) of the details modal. A new modal then asks you to confirm.
+
+![Installation confirmation](../../../assets/images/discover-theme-us-004.png)
+
+Click "Install". After a few seconds, the modal shows the result of the operation.
+
+![Successful installation](../../../assets/images/discover-theme-us-005.png)
+
+You can then activate the theme or go to the [theme management page](/administration/manage-themes/).
+
+If it is a child theme, its parent theme is installed too when it is declared in the `retraceur/manifest.json` file.
+
+<Aside type="note">Retraceur only supports block themes: installing a "classic" theme is refused.</Aside>
+
+## Support Contacts for a Theme
+
+<Aside type="danger" icon="github" title="Support">If you encounter issues with a theme, contact the developers who created it and [self-listed](../../theme/publish) it as compatible with Retraceur, by opening an issue on their GitHub repository.</Aside>

@@ -1,0 +1,67 @@
+---
+title: Découverte des thèmes
+description: Apprenez à maîtriser l’interface de découverte des thèmes partagés avec l’ensemble des utilisateur·rice·s de Retraceur.
+sidebar:
+    order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Dans le menu «&nbsp;Apparence&nbsp;» de l'administration, le sous-menu «&nbsp;Découverte des thèmes&nbsp;» vous propose de parcourir directement depuis Retraceur les thèmes partagés via [GitHub](https://github.com/topics/retraceur-theme) par des développeur·euse·s ayant décidé, comme vous, d’utiliser Retraceur.
+
+## Une exploration nécessairement vigilante
+
+<Aside type="caution" title="Prudence">L’intégration des informations relatives à ces thèmes dans votre Administration ne fait l’objet ni d’une modération ni de vérifications régulières de la sécurité du code. Retraceur ne fait que faciliter l'accès à des ressources que vous trouveriez directement sur [GitHub](https://github.com/topics/retraceur-theme). Prenez donc le temps de consulter toutes les informations fournies dans le détail du thème (version de Retraceur requise, nombre d’anomalies ouvertes, d'étoiles, etc.).</Aside>
+
+Voici l'interface dynamique que vous découvrirez en accédant à la page de découverte des thèmes.
+
+![Grille des thèmes](../../../../assets/images/discover-theme-fr-001.png)
+
+Chaque thème listé indique son nom, sa description et son auteur·rice. Cette dernière information intègre un lien pour en savoir plus sur cette personne.
+
+En survolant le coin supérieur droit de l'image d'un thème, un bouton (trois petits points verticaux) apparaît et vous propose d'installer sa dernière version ou d'afficher ses détails.
+
+![Actions d’un thème](../../../../assets/images/discover-theme-fr-002.png)
+
+<Aside type="caution" title="Recommandation">Il est fortement recommandé de systématiquement consulter le détail d'un thème avant de lancer son installation.</Aside>
+
+### Détails d’un thème
+
+![Détails d’un thème](../../../../assets/images/discover-theme-fr-003.png)
+
+L'onglet «&nbsp;Détails&nbsp;» présente à nouveau la description du thème, ainsi que des informations importantes :
+
+- la version de Retraceur requise,
+- la version de PHP requise,
+- la version de Retraceur avec laquelle le thème a été testé,
+- la date de sa dernière mise à jour,
+- le nombre d'étoiles obtenues,
+- le nombre d'anomalies ouvertes (non résolues).
+
+Le lien « En découvrir plus » ouvre la page GitHub du thème.
+
+### Versions et journal des évolutions
+
+Ces deux onglets vous renseignent sur la maturité du thème et la régularité de sa maintenance.
+
+<Aside type="tip">En cliquant sur l'image ou sur le titre d'un thème, vous accédez aussi à ses détails.</Aside>
+
+## Installation d'un thème
+
+Lancez l'installation avec l'action «&nbsp;Installer la dernière version&nbsp;» du menu à trois points, ou avec le bouton «&nbsp;Installer X.Y.Z&nbsp;» (où X.Y.Z est le numéro de version) de la fenêtre de détails. Une nouvelle fenêtre vous demande alors de confirmer.
+
+![Confirmation de l'installation](../../../../assets/images/discover-theme-fr-004.png)
+
+Cliquez sur «&nbsp;Installer&nbsp;». Après quelques secondes, la fenêtre vous indique le résultat de l'opération.
+
+![Installation réussie](../../../../assets/images/discover-theme-fr-005.png)
+
+Vous pouvez alors activer le thème ou afficher la [page de gestion des thèmes](/fr/administration/manage-themes/).
+
+S'il s'agit d'un thème enfant, son thème parent est également installé lorsqu'il est déclaré dans le fichier `retraceur/manifest.json`.
+
+<Aside type="note">Retraceur prend uniquement en charge les thèmes de blocs : l'installation d'un thème «&nbsp;classique&nbsp;» est refusée.</Aside>
+
+## Contacts de support d'un thème
+
+<Aside type="danger" icon="github" title="Support">En cas de difficulté avec un thème, vos interlocuteur·rice·s sont les développeur·euse·s qui l'ont élaboré et [auto-référencé](../../theme/publish) comme étant compatible avec Retraceur. Contactez-les en publiant une «&nbsp;issue&nbsp;» sur leur dépôt GitHub.</Aside>
